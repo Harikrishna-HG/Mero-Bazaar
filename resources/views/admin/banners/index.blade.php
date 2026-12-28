@@ -1,0 +1,6 @@
+<x-admin-layout title="Banners">
+    <x-admin.filters placeholder="Search banners" :statuses="['active' => 'Active', 'inactive' => 'Inactive']" :create="route('admin.banners.create')" create-label="Add banner" />
+    <x-admin.table :headers="['Banner', 'Place', 'Order', 'Schedule', 'Status', 'Actions']" :rows="$banners" empty="No banners found">
+        @foreach ($banners as $banner)<tr class="hover:bg-slate-50"><td class="table-td"><div class="flex items-center gap-3"><img src="{{ $banner->imageUrl() }}" alt="" loading="lazy" class="h-10 w-20 rounded object-cover"><span class="font-semibold">{{ $banner->title }}</span></div></td><td class="table-td">{{ $banner->placement === 'hero' ? 'Home slider' : 'Home promotion' }}</td><td class="table-td">{{ $banner->sort_order }}</td><td class="table-td">{{ $banner->starts_at?->format('d M Y') ?? 'Now' }} to {{ $banner->ends_at?->format('d M Y') ?? 'no end' }}</td><td class="table-td"><x-status-badge :status="$banner->is_active ? 'active' : 'inactive'" /></td><x-admin.actions :name="$banner->title" :edit="route('admin.banners.edit', $banner)" :delete="route('admin.banners.destroy', $banner)" /></tr>@endforeach
+    </x-admin.table>
+</x-admin-layout>

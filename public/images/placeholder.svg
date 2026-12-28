@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Mero Bazaar product image placeholder">
+  <rect width="800" height="800" fill="#eef4ff"/>
+  <rect width="800" height="110" fill="#1e3a8a"/>
+  <circle cx="680" cy="680" r="190" fill="#10b981" opacity="0.22"/>
+  <circle cx="120" cy="640" r="130" fill="#1e3a8a" opacity="0.12"/>
+  <rect x="110" y="230" width="580" height="330" rx="24" fill="#ffffff"/>
+  <path d="M300 370 L355 295 L390 335 L425 285 L505 370 Z" fill="#1e3a8a" opacity="0.85"/>
+  <text x="400" y="425" text-anchor="middle" font-family="system-ui, Arial, sans-serif" font-size="34" font-weight="700" fill="#1e3a8a">Mero Bazaar</text>
+  <text x="400" y="465" text-anchor="middle" font-family="system-ui, Arial, sans-serif" font-size="20" fill="#475569">Your Market, Your Choice</text>
+  <text x="36" y="68" font-family="system-ui, Arial, sans-serif" font-size="30" font-weight="700" fill="#ffffff">MERO BAZAAR</text>
+</svg>

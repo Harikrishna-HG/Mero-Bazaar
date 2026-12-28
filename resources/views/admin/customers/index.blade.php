@@ -1,0 +1,6 @@
+<x-admin-layout title="Customers">
+    <x-admin.filters placeholder="Name, e-mail or phone" :statuses="['active' => 'Active', 'inactive' => 'Inactive']" :create="route('admin.customers.create')" create-label="Add customer" />
+    <x-admin.table :headers="['Customer', 'Phone', 'Orders', 'Joined', 'Status', 'Actions']" :rows="$customers" empty="No customers found">
+        @foreach ($customers as $customer)<tr class="hover:bg-slate-50"><td class="table-td"><a href="{{ route('admin.customers.show', $customer) }}" class="font-semibold hover:text-brand-700">{{ $customer->name }}</a><span class="block text-xs text-slate-500">{{ $customer->email }}</span></td><td class="table-td">{{ $customer->phone ?? '–' }}</td><td class="table-td">{{ $customer->orders_count }}</td><td class="table-td">{{ $customer->created_at->format('d M Y') }}</td><td class="table-td"><x-status-badge :status="$customer->is_active ? 'active' : 'inactive'" /></td><x-admin.actions :name="$customer->name" :view="route('admin.customers.show', $customer)" :edit="route('admin.customers.edit', $customer)" :delete="$customer->is_active ? route('admin.customers.destroy', $customer) : null" delete-label="Deactivate" /></tr>@endforeach
+    </x-admin.table>
+</x-admin-layout>

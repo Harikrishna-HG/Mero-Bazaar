@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    [x-cloak] {
+        display: none !important;
+    }
+    html {
+        @apply text-slate-900 antialiased;
+    }
+    body {
+        @apply bg-slate-50 text-slate-900;
+    }
+    input[type='text'],
+    input[type='email'],
+    input[type='password'],
+    input[type='number'],
+    input[type='tel'],
+    input[type='search'],
+    input[type='url'],
+    input[type='date'],
+    input[type='datetime-local'],
+    select,
+    textarea {
+        @apply block w-full rounded-lg border-gray-300 bg-white text-sm text-slate-900 shadow-sm focus:border-brand-600 focus:ring-brand-600;
+    }
+}
+
+@layer components {
+    .container-page {
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+    }
+    .btn-primary {
+        @apply btn bg-brand-700 text-white hover:bg-brand-800 focus:ring-brand-600;
+    }
+    .btn-accent {
+        @apply btn bg-accent-500 text-slate-900 hover:bg-accent-400 focus:ring-accent-500;
+    }
+    .btn-secondary {
+        @apply btn bg-slate-900 text-white hover:bg-slate-800 focus:ring-slate-700;
+    }
+    .btn-success {
+        @apply btn bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-emerald-500;
+    }
+    .btn-danger {
+        @apply btn bg-rose-600 text-white hover:bg-rose-700 focus:ring-rose-500;
+    }
+    .btn-outline {
+        @apply btn border border-gray-300 bg-white text-slate-700 hover:bg-gray-50 focus:ring-brand-500;
+    }
+    .btn-ghost {
+        @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-50;
+    }
+    .btn-sm {
+        @apply px-3 py-1.5 text-xs;
+    }
+    .btn-lg {
+        @apply px-6 py-3 text-base;
+    }
+    .label {
+        @apply mb-1.5 block text-sm font-medium text-slate-700;
+    }
+    .input {
+        @apply block w-full rounded-lg border-gray-300 bg-white text-sm text-slate-900 shadow-sm focus:border-brand-600 focus:ring-brand-600;
+    }
+    .input-error {
+        @apply border-rose-400 focus:border-rose-500 focus:ring-rose-500;
+    }
+    .form-error {
+        @apply mt-1 text-xs font-medium text-rose-600;
+    }
+    .card {
+        @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+    }
+    .card-header {
+        @apply flex items-center justify-between border-b border-slate-100 px-5 py-4;
+    }
+    .card-body {
+        @apply p-5;
+    }
+    .badge {
+        @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+    }
+    .table-wrapper {
+        @apply overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm;
+    }
+    .table-th {
+        @apply whitespace-nowrap border-b border-slate-200 bg-slate-50 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-600;
+    }
+    .table-td {
+        @apply whitespace-nowrap border-b border-slate-100 px-4 py-3 text-sm text-slate-800;
+    }
+    .nav-pill {
+        @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900;
+    }
+    .nav-pill-active {
+        @apply bg-brand-50 text-brand-800 hover:bg-brand-50 hover:text-brand-900;
+    }
+    .link-muted {
+        @apply text-sm text-slate-600 transition hover:text-brand-700;
+    }
+    .rich-text {
+        @apply max-w-prose leading-relaxed text-slate-700;
+    }
+    .rich-text > * + * {
+        @apply mt-4;
+    }
+    .rich-text h2 {
+        @apply text-xl font-bold text-slate-900;
+    }
+    .rich-text h3 {
+        @apply text-lg font-semibold text-slate-900;
+    }
+    .rich-text ul {
+        @apply list-disc space-y-1 pl-5;
+    }
+    .rich-text ol {
+        @apply list-decimal space-y-1 pl-5;
+    }
+    .rich-text a {
+        @apply font-medium text-brand-700 underline;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
