@@ -70,4 +70,13 @@ class PasswordResetTest extends TestCase
             return true;
         });
     }
+
+    public function test_reset_link_requests_are_rate_limited(): void
+    {
+        foreach (range(1, 5) as $attempt) {
+            $this->post('/forgot-password', ['email' => "person{$attempt}@example.com"])->assertRedirect();
+        }
+
+        $this->post('/forgot-password', ['email' => 'person6@example.com'])->assertTooManyRequests();
+    }
 }

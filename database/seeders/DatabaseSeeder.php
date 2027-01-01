@@ -68,6 +68,11 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
+        // The demo accounts, including the super admin, have a public password.
+        if (app()->isProduction()) {
+            throw new \RuntimeException('Demo data cannot be seeded in production. Use StoreSetupSeeder instead.');
+        }
+
         $superAdmin = $this->seedUsers();
         $setup = new StoreSetupSeeder;
         $setup->seedSettings($superAdmin);
