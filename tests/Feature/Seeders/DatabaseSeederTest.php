@@ -39,11 +39,13 @@ use App\Models\StockReservation;
 use App\Models\User;
 use App\Models\Wishlist;
 use App\Services\SettingsService;
+use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\StoreSetupSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use RuntimeException;
 use Tests\TestCase;
 
 class DatabaseSeederTest extends TestCase
@@ -372,6 +374,18 @@ class DatabaseSeederTest extends TestCase
         $this->assertSame(3, ShippingMethod::count());
         foreach (['/', '/about', '/terms-and-conditions', '/privacy-policy', '/shipping-policy', '/return-policy'] as $url) {
             $this->get($url)->assertOk();
+        }
+    }
+
+    public function test_demo_data_is_refused_in_production(): void
+    {
+        $this->app['env'] = 'production';
+
+        try {
+            (new DatabaseSeeder)->run();
+            $this->fail('Demo data was seeded in production.');
+        } catch (RuntimeException) {
+            $this->assertDatabaseCount('users', 0);
         }
     }
 }
